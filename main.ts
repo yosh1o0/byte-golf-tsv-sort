@@ -5,13 +5,8 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 // and equal keys keep their input order through the stable sort.
 const inputName = readdirSync("/input")[0];
 const rawText = readFileSync("/input/" + inputName, "utf8");
-const bodyText = rawText.endsWith("\n") ? rawText.slice(0, -1) : rawText;
-const rows = bodyText === "" ? [] : bodyText.split("\n");
-
-function secondField(row: string): string {
-  const parts = row.split("\t");
-  return parts.length > 1 ? parts[1] : "";
-}
+const rows = rawText.replace(/\n$/, "").split("\n").filter((r) => r !== "");
+const secondField = (row: string) => row.split("\t")[1] ?? "";
 
 // Revision: padding every digit run to width 99 makes plain string
 // order match numeric-aware order, so the comparator collapses to
