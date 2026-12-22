@@ -1,3 +1,3 @@
-import*as F from'fs'
-let f=F.readdirSync('/input')[0],r=(F.readFileSync('/input/'+f)+'').split('\n');r.pop()
-F.writeFileSync('/output/'+f.slice(0,-2)+'out',r.map(s=>[s.split('\t')[1].replace(/\d+/g,d=>d.padStart(99,0)),s]).sort(([a],[b])=>(a>b)-(a<b)).map(x=>x[1]+'\n').join(''))
+import{readFileSync as R,writeFileSync as W,readdirSync as D}from'fs'
+let f=D('/input')[0],k=r=>r.split('\t')[1].replace(/\d+/g,m=>m.padStart(99,0))
+W('/output/'+f.slice(0,-2)+'out',R('/input/'+f,'utf8').slice(0,-1).split('\n').sort((a,b)=>(k(a)>k(b))-(k(a)<k(b))).join('\n')+'\n')
